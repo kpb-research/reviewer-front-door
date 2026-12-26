@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-05FsqFMXgPjPeJftyGX/yjiF7pBeLDt66SH7acFNO0M='; script-src 'sha256-94DyIyPszcsSCDXnH7aLMKhZpQJDd1geKA0vlGAypj0='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>Change a figure. Check the file. · Kukuh Pujo Basuki</title>
+<style>:root {
+    --paper:#f8f6f0; --ink:#20242e; --slate:#505a6d; --line:#cccdd1; --blue:#214bb6;
+    --serif:Georgia,'Times New Roman',serif;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+    -webkit-tap-highlight-color:transparent; background:var(--paper); color:var(--ink); font:17px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+    scrollbar-gutter:stable; scroll-padding-top:12px
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p,dl,dd,fieldset {margin:0}
+main,main * {min-width:0}
+a,button,input,textarea {font:inherit;color:inherit;min-height:44px;text-underline-offset:4px}
+a {display:inline-flex;align-items:center;font-weight:600;color:var(--blue)}
+a:hover,.under:hover:enabled {text-decoration-thickness:2px}
+button {padding:0;border:none;background:none;cursor:pointer;font-size:16px;font-weight:600}
+button:disabled {cursor:default}
+:focus-visible {outline:3px solid var(--blue);outline-offset:3px}
+.sheet :focus-visible {outline-color:#fff}
+.sr {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.skip {position:absolute;left:10px;top:-120px;background:#fff;padding:8px 16px;z-index:1}
+.skip:focus {top:10px}
+.wrap {width:min(1120px,91%);margin-inline:auto}
+.mast,.signature,nav,.bar,.after,.permission,footer {display:flex;align-items:center}
+.mast,.after,.permission,footer {justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.mast {min-height:72px;border-bottom:1px solid var(--line)}
+.mast a {color:var(--ink);text-decoration:none}
+nav {gap:32px;font-size:15px}
+nav a:hover {color:var(--blue);text-decoration:underline}
+.signature {font:600 25px/1 var(--serif);letter-spacing:-.045em;gap:13px}
+.mark {width:26px;height:27px;margin-left:3px;transform:skew(-14deg);
+    background:linear-gradient(90deg,var(--ink) 26%,transparent 26% 37%,#637495 37% 63%,transparent 63% 74%,var(--blue) 74%);
+    clip-path:polygon(0 24%,26% 24%,26% 12%,63% 12%,63% 0,100% 0,100% 100%,0 100%)}
+h1,h2 {font:400 48px/1.04 var(--serif);letter-spacing:-.046em}
+.tag,.eyebrow {font:600 13px/1.4 var(--mono);text-transform:uppercase;color:var(--blue);letter-spacing:.055em}
+.lead,.bench,.method {display:grid;grid-template-columns:47% 53%;align-items:center}
+.lead {padding:clamp(24px,2.5vw,38px) 0}
+.lead h1 {font-size:clamp(46px,5.1vw,67px);margin-top:12px;line-height:1}
+h1 em {color:var(--blue);display:block}
+.pitch {padding-left:clamp(20px,2.3vw,32px);max-width:49ch;color:var(--slate)}
+.pitch p:first-child {font:clamp(22px,2.1vw,29px)/1.19 var(--serif);letter-spacing:-.022em;color:var(--ink);margin-bottom:12px}
+.pitch strong {color:var(--blue)}
+.bench {align-items:stretch;background:#fffefa;border-radius:12px;box-shadow:0 0 0 1px #bfc2ca,0 8px 24px #252a3810}
+.bench>* {min-inline-size:0;padding:clamp(20px,2.3vw,32px)}
+fieldset {border:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;row-gap:clamp(13px,1.6vw,22px)}
+fieldset>* {grid-column:1 / -1}
+fieldset .bar {grid-row:1;grid-column:1;gap:12px;flex-wrap:wrap}
+.bar h2 {font-size:32px}
+.eyebrow {color:var(--slate)}
+.under {text-decoration:underline;font-size:14px}
+#restore {grid-row:1;grid-column:2;color:var(--blue)}
+#restore:disabled {color:var(--slate);text-decoration:none}
+.chooser,.numbers,.buttons,#figures {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chooser {gap:4px;background:#eceef3;border-radius:8px;padding:4px}
+.chooser button {border-radius:5px;color:#35425b}
+.chooser [aria-pressed=true] {background:var(--blue);color:white;box-shadow:0 1px 3px #20242e24}
+.chooser [aria-pressed=true]::before {content:'✓';margin-right:8px}
+.chooser button:active {box-shadow:inset 0 0 0 2px currentColor}
+.chooser button:hover:not([aria-pressed=true]) {background:#d9e1f5}
+label {font-size:15px;font-weight:600;display:block}
+.quiet,.hint,.after,.footnote {font-weight:400;color:var(--slate)}
+.hint {font-size:14px}
+input,textarea {display:block;width:100%;margin-top:5px;background:white;color:var(--ink);border:1px solid #798295;
+    border-radius:6px;padding:10px 12px;font:400 17px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+input {font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+textarea {resize:vertical;min-height:72px;field-sizing:content}
+textarea::placeholder {color:#566176;opacity:1}
+[aria-invalid=true] {border:2px solid #a22e1f}
+#issue:empty {display:none}
+#issue,#problem:not(:empty) {display:block;color:#922a1f;font-weight:600;font-size:16px}
+#problem:not(:empty) {margin-top:14px}
+#retry {color:var(--blue)}
+.sheet {background:#202633;color:#fffefa;display:flex;flex-direction:column;border-radius:0 12px 12px 0}
+.sheet .bar {min-height:44px;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;
+    border-bottom:1px solid #515d73;font-size:16px;padding-bottom:10px}
+.stamp {font-size:14px;color:#c0d3ff;font-weight:600}
+.sheet h2 {font-size:clamp(32px,3.32vw,46px);margin:18px 0 9px;line-height:1.08}
+.sheet p {color:#e2e6ef;font-size:17px;line-height:1.42;overflow-wrap:anywhere}
+#reason {min-height:3lh}
+#figures {margin-top:14px;gap:10px 16px;color:#c7cede;font-size:14px}
+#figures b {display:block;color:#fffefa;font-size:20px;font-weight:500;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#delta:not(:empty) {font-size:14px;color:#c0d3ff;margin-top:6px}
+.release {margin-top:auto;padding-top:20px}
+.buttons button {min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.2;
+    border:1px solid #9daccc;border-radius:6px;padding:8px 10px}
+.buttons svg {width:16px;height:16px;flex:none}
+.buttons :is(#docx,#wordNow):enabled {background:#315cd3;border-color:#86a7ff;color:white}
+.buttons button:is(:hover,:active):enabled {box-shadow:inset 0 0 0 1px white}
+.buttons button:disabled {color:#bbc3d3;border-color:#788397}
+.permission,#notice {color:#c7cede;font-size:14px}
+.permission button {color:#fff}
+#notice {min-height:1.42em;overflow-wrap:anywhere}
+.after {margin:9px 0 34px;font-size:15px}
+.projects,.method {border-top:1px solid var(--line);padding:50px 0}
+.projects h2,.method h2 {font-size:clamp(36px,4vw,54px);margin:12px 0 18px}
+.projects>p {max-width:76ch}
+.lanes {margin:28px 0 18px;counter-reset:project}
+.lane {display:grid;grid-template-columns:26% 1fr 144px;gap:3%;align-items:start;border-top:1px solid var(--line);padding:24px 0}
+.lane:last-child {border-bottom:1px solid var(--line)}
+.lane h3 {font:600 23px/1.2 var(--serif);letter-spacing:-.028em}
+.lane h3::before {counter-increment:project;content:counter(project,decimal-leading-zero);
+    font:500 14px/1.3 var(--mono);color:var(--blue);display:block;margin-bottom:7px}
+.lane p+p {margin-top:8px;color:var(--slate);font-size:16px}
+.lane .refs {display:flex;flex-direction:column;align-items:flex-start;font-size:15px}
+.method {align-items:start}
+.method>div:first-child {padding-right:12%}
+.method>div:last-child {padding-left:5%}
+.method h3 {font-size:19px;margin-bottom:8px}
+.method p+h3 {margin-top:24px}
+.method p+p {margin-top:12px}
+.method dl {margin:18px 0;background:#e8e9ed;padding:18px;font-size:14px}
+.method dt {font-weight:600}
+.method dd {overflow-wrap:anywhere;font-family:var(--mono)}
+.method dd+dt {margin-top:12px}
+.footnote,footer {font-size:15px}
+footer {border-top:1px solid var(--line);padding:18px 0}
+@media(max-width:940px){
+    .wrap {width:94%}
+    .bench>* {padding:18px}
+    .pitch {padding-left:18px;font-size:16px}
+    .lead .tag {font-size:11px}
+    .buttons button {padding-inline:6px;font-size:14px;text-wrap:balance}
+    input {font-size:18px;padding-inline:7px}
+    .numbers,.buttons {gap:8px}
+    .lane {grid-template-columns:24% 1fr 118px}
+}
+@media(max-width:759px){
+    .wrap {width:min(92%,560px)}
+    .mast {min-height:52px;gap:6px}
+    .signature {font-size:20px;gap:9px}
+    .mark {width:18px;height:20px}
+    nav {font-size:14px}
+    nav a:not([href="#projects"]) {display:none}
+    nav a {text-decoration:underline}
+    .lead,.bench,.method {grid-template-columns:100%}
+    .lead {padding:15px 0 17px;gap:7px}
+    .lead .tag,.pitch p:first-child {display:none}
+    .lead h1 {font-size:clamp(23px,7.12vw,40px);margin:0;line-height:1.06}
+    h1 em {display:inline}
+    .pitch {padding:0;font-size:16px;line-height:1.34}
+    .sheet {border-radius:0 0 12px 12px}
+    .bench>* {padding:12px 16px}
+    fieldset {row-gap:9px}
+    fieldset .bar {gap:8px}
+    .bar h2 {font-size:26px}
+    .chooser {padding:3px}
+    .numbers label,fieldset>label,.hint {font-size:14px}
+    input,textarea {margin-top:3px;padding:7px;font-size:16px}
+    textarea {min-height:44px}
+    .sheet .bar {font-size:14px;min-height:30px;padding-bottom:8px}
+    .sheet h2 {margin:12px 0 6px;font-size:clamp(27px,8vw,35px)}
+    .sheet p {font-size:16px;line-height:1.35}
+    #figures {margin-top:11px;gap:6px}
+    #figures b {font-size:17px}
+    .release {padding-top:13px}
+    .buttons button {min-height:54px}
+    .permission {gap:2px 8px}
+    .after {margin:15px 0 20px}
+    .projects,.method {padding:28px 0}
+    .lane {grid-template-columns:1fr;gap:10px;padding:20px 0}
+    .lane h3::before {display:inline;margin-right:14px}
+    .lane .refs {flex-direction:row;gap:18px;flex-wrap:wrap}
+    .method>div {padding:0!important}
+    .method>div+div {margin-top:20px}
+}
+@media(max-width:365px){
+    .wrap {width:94%}
+    .mast {min-height:46px}
+    .signature {font-size:17px}
+    .lead {padding:11px 0;gap:6px}
+    .pitch {font-size:15px}
+    .bench>* {padding:8px 10px}
+    fieldset {row-gap:6px}
+    .hint,.stamp,.permission,.under,#notice {font-size:13px}
+    .buttons button {font-size:14px;min-height:54px}
+    .buttons svg {display:none}
+    .sheet h2 {margin-top:9px}
+    .release {padding-top:10px}
+}
+@media(forced-colors:active){
+    .chooser [aria-pressed=true] {outline:2px solid Highlight;outline-offset:-4px}
+    button {border:1px solid ButtonText}
+}
+</style>
+</head>
+<body id="top">
+<a href="#try" class="skip">Skip to the exercise</a>
+<header class="mast wrap">
+<a class="signature" href="#top"><span class="mark" aria-hidden="true"></span>Kukuh Pujo Basuki</a>
+<nav aria-label="Portfolio"><a href="#try">Try it</a><a href="#projects">Seven projects</a><a href="#method">How it works</a></nav>
+</header>
+<main class="wrap">
+<div class="recovery"><span id="problem" role="alert"></span><button id="retry" hidden class="under">Reload saved review</button></div>
+<section class="lead" aria-labelledby="question">
+<div><p class="tag">AI-assisted engineering &nbsp; / &nbsp; Private</p>
+<h1 id="question">Change a figure. <em>Check the file.</em></h1></div>
+<div class="pitch"><p>An AI tool should keep your edits and ask again when the facts change.</p>
+<p>Choose <strong>Corrected</strong> or edit an amount. Does the first file match the decision?</p></div>
+</section>
+<noscript>Enable JavaScript for the local exercise. The project evidence below is available without it.</noscript>
+<section id="try" class="bench" tabindex="-1" aria-label="Interactive statement review">
+<fieldset id="editor" disabled>
+<legend class="sr">Edit the statement</legend>
+<div class="bar"><h2>Statement</h2><span class="eyebrow">IDR</span></div>
+<div class="chooser" role="group" aria-label="Choose a starting case">
+<button id="conflict" aria-label="Conflict" aria-pressed="false">Conflict</button><button id="corrected" aria-label="Corrected" aria-pressed="false">Corrected</button>
+</div>
+<div class="numbers">
+<label>Outstanding<input id="outstanding" inputmode="numeric" autocomplete="off" aria-describedby="issue"></label>
+<label>Overdue<input id="overdue" inputmode="numeric" autocomplete="off" aria-describedby="issue"></label>
+</div>
+<div id="issue" role="alert"></div>
+<label>Handoff note <span class="quiet"> · optional, 240 max</span>
+<textarea id="note" rows="1" aria-describedby="issue" placeholder="What should they check?" autocomplete="off"></textarea></label>
+<div class="hint">Fictional data only. Local browser storage.</div>
+<button id="restore" class="under">Restore amounts</button>
+</fieldset>
+<section class="sheet" aria-label="Decision and file approval">
+<div class="bar"><span id="edition">Reading the revision…</span><span class="stamp" id="approval">No approval</span></div>
+<div aria-live="polite" aria-atomic="true">
+<h2 id="verdict">Next step</h2>
+<p id="reason">Checking the local record.</p>
+<div id="figures" hidden>
+<span>Outstanding<b id="balance"></b></span>
+<span>Overdue<b id="due"></b></span>
+</div>
+<div id="delta"></div>
+</div>
+<div class="release">
+<div class="buttons" role="group" aria-label="Approve this revision for local download" aria-describedby="edition scope">
+<button id="wordNow" data-format="docx" aria-describedby="edition scope" disabled>Approve &amp; get Word</button>
+<button id="jsonNow" data-format="json" aria-describedby="edition scope" disabled>Approve &amp; get JSON</button>
+<button id="docx" disabled hidden aria-label="Download editable Word file">Download Word <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M3 14v4h14v-4"/></svg></button>
+<button id="json" disabled hidden aria-label="Download JSON">Download JSON <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M3 14v4h14v-4"/></svg></button>
+</div>
+<div class="permission">
+<button id="approve" class="under" disabled aria-describedby="edition scope">Approve only</button>
+<button id="revoke" class="under" hidden disabled aria-describedby="edition">Revoke approval</button>
+<span id="scope">Both files · local only</span>
+</div>
+<p id="notice" role="status" aria-atomic="true"></p>
+</div>
+</section>
+</section>
+<div class="after"><span>An early test returned Conflict after a switch to Corrected. Check the case and revision in your file.</span><a href="#method">Inspect the revision ↓</a></div>
+<section id="projects" class="projects" tabindex="-1">
+<p class="tag">Portfolio &nbsp; / &nbsp; 26 December 2026</p>
+<h2>What changed the decision?</h2>
+<p>Kukuh set the product goals and challenged the decisions. AI coding agents implemented and tested the work. Each public source edition is a separate, limited exercise you can run locally.</p>
+<div class="lanes"><article class="lane"><h3>Outcome OS</h3><div><p>Can the print run fit? Correct a count, keep the planner’s note and approve the new Word file.</p><p>A local receiver checked explicit counts in the same unit after restart. Ambiguous language and recovery of older records remain limits. The public edition adapts a subset of the code.</p></div><div class="refs"><a target="_blank" rel="noopener noreferrer" aria-label="Run locally for Outcome OS on GitHub, new tab" href="https://github.com/kpb-research/outcome-os-a-reviewer">Run locally ↗</a><a target="_blank" rel="noopener noreferrer" aria-label="Case notes for Outcome OS on GitHub, new tab" href="https://github.com/kpb-research/showcase/blob/main/cases/outcome-os.md">Case notes ↗</a></div></article>
+<article class="lane"><h3>Buying decisions</h3><div><p>Raising the memory requirement for one laptop changes which offer to check first. A seller’s claim cannot change the buyer’s requirement.</p><p>An independent local review checked the untouched offer and the first signed file. Recovery used a replacement key. The public exercise adds a separate interface.</p></div><div class="refs"><a target="_blank" rel="noopener noreferrer" aria-label="Run locally for Buying decisions on GitHub, new tab" href="https://github.com/kpb-research/buyer-constraints-reviewer">Run locally ↗</a><a target="_blank" rel="noopener noreferrer" aria-label="Case notes for Buying decisions on GitHub, new tab" href="https://github.com/kpb-research/showcase/blob/main/cases/poc-1.md">Case notes ↗</a></div></article>
+<article class="lane"><h3>Credit preparation</h3><div><p>An upfront deduction can leave too little cash for Friday even when the monthly repayment stays the same.</p><p>A local receiver checked a correction through interruption, retry and restart. Public calculation functions cover applicant preparation only.</p></div><div class="refs"><a target="_blank" rel="noopener noreferrer" aria-label="Run locally for Credit preparation on GitHub, new tab" href="https://github.com/kpb-research/applicant-cash-reviewer">Run locally ↗</a><a target="_blank" rel="noopener noreferrer" aria-label="Case notes for Credit preparation on GitHub, new tab" href="https://github.com/kpb-research/showcase/blob/main/cases/poc-2.md">Case notes ↗</a></div></article>
+<article class="lane"><h3>SME cash timing</h3><div><p>The same closing cash can conceal a shortfall. A customer payment must clear before the debit and be available for that purpose.</p><p>An independent local reviewer reopened both saved plans. The public timing exercise uses its own example. Financing remains conditional.</p></div><div class="refs"><a target="_blank" rel="noopener noreferrer" aria-label="Run locally for SME cash timing on GitHub, new tab" href="https://github.com/kpb-research/sme-cash-timing-reviewer">Run locally ↗</a><a target="_blank" rel="noopener noreferrer" aria-label="Case notes for SME cash timing on GitHub, new tab" href="https://github.com/kpb-research/showcase/blob/main/cases/poc-3.md">Case notes ↗</a></div></article>
+<article class="lane"><h3>Trading process</h3><div><p>Judge the entry before revealing the payoff. Later profit cannot repair an entry that exceeded the risk limit.</p><p>A local reviewer checked one staged replay and the first file after locking the judgment. The public evaluator uses simulated examples. No trading edge is established.</p></div><div class="refs"><a target="_blank" rel="noopener noreferrer" aria-label="Run locally for Trading process on GitHub, new tab" href="https://github.com/kpb-research/trading-process-reviewer">Run locally ↗</a><a target="_blank" rel="noopener noreferrer" aria-label="Case notes for Trading process on GitHub, new tab" href="https://github.com/kpb-research/showcase/blob/main/cases/poc-5.md">Case notes ↗</a></div></article>
+<article class="lane"><h3>KPB Quant Tear Sheet</h3><div><p>Can a saved result reproduce the same report? Check each value against its meaning and source.</p><p>A local packaging check regenerated five synthetic views. Only a summary is public. Broker ingestion and independent acceptance remain outside that check.</p></div><div class="refs"><a target="_blank" rel="noopener noreferrer" aria-label="Case notes for KPB Quant Tear Sheet on GitHub, new tab" href="https://github.com/kpb-research/showcase/blob/main/cases/quant-tear-sheet.md">Case notes ↗</a></div></article>
+<article class="lane"><h3>Reviewer Web</h3><div><p>A press on Corrected once delivered Conflict. This page tests the case and the approved revision together.</p><p>The earlier failure was independently observed. Decision Studio is an older, separate source exercise. This private candidate has no verified recipient journey.</p></div><div class="refs"><a target="_blank" rel="noopener noreferrer" aria-label="Earlier Studio for Reviewer Web on GitHub, new tab" href="https://github.com/kpb-research/decision-studio-reviewer">Earlier Studio ↗</a><a target="_blank" rel="noopener noreferrer" aria-label="Case notes for Reviewer Web on GitHub, new tab" href="https://github.com/kpb-research/showcase/blob/main/cases/reviewer-web.md">Case notes ↗</a></div></article></div>
+<p class="footnote">Independent checks here are technical reviews of specific local versions. None establishes native integration, human acceptance or access to a hosted product. Public links open GitHub in a new tab.</p>
+</section>
+<section class="method" id="method" tabindex="-1">
+<div><p class="tag">Web A &nbsp; / &nbsp; Local exercise</p><h2>Follow the first file.</h2>
+<p>This is a local exercise with synthetic data. Nothing is sent to an issuer.</p>
+<p>In the earlier reader a heading appeared during a press. The button moved before release. This page keeps both selectors in place while it checks the revision.</p>
+<a href="#try">Return to the statement ↑</a></div>
+<div>
+<h3>What the numbers mean</h3>
+<p>Use whole rupiah for the same period. An overdue amount above the total needs reconciliation. A known positive amount within the total calls for waiting. A known zero permits preparation. The issuer’s decision is unknown.</p>
+<h3>What you approved</h3>
+<p>The starting case keeps its name. Edits open a new draft after each approval. Approve and get a file in one step, or approve without downloading. Approval covers both local formats. Switching cases, editing any field or revoking approval cancels that permission. Existing files stay on your device. Return in the same browser profile at the same address to reopen saved work.</p>
+<p>Compare the case, revision, figures, note and fingerprint in Word and JSON. The fingerprint covers the approved contents before further editing. It cannot verify who approved them.</p>
+<dl><dt>Approved contents · SHA-256</dt><dd id="fingerprint">No approved file</dd>
+<dt>Original synthetic record · SHA-256</dt><dd id="source">Unavailable</dd></dl>
+<p class="footnote">The two starting records come from the archived Web collection. The editor and files run here in Web A. This exercise does not run the credit product or certify the separate Web B site.</p>
+</div>
+</section>
+</main>
+<footer class="wrap"><span>Private candidate · Local review only</span><a href="#top">Back to top ↑</a></footer>
+<script>(() => {
+'use strict';
+const seeds = {"conflict": {"outstanding_idr": 500000, "overdue_idr": 700000, "sha256": "ca53f85a69de6725f5d94515f2ba30e9ce1f2fcd438d565e96ca8b9a6490e19a"}, "corrected": {"outstanding_idr": 500000, "overdue_idr": 0, "sha256": "44b8b7995569ee5ebfc0302fdec5dc821f4fde59d9648dadca1ed2f944c8c2bc"}};
+// A case name identifies the source example, even when its current decision changes.
+const cases = ['conflict', 'corrected'];
+const label = key => key === 'corrected' ? 'Corrected' : 'Conflict';
+const money = n => 'Rp' + n.toLocaleString('en-US');
+const fields = ['outstanding', 'overdue', 'note'];
+const amount = value => typeof value === 'string' && /^(0|[1-9][0-9]{0,11})$/.test(value);
+const validNote = value => typeof value === 'string' && value.length <= 240 &&
+    !/[\x00-\x08\x0B-\x1F\uD800-\uDFFF\uFFFE\uFFFF]/u.test(value);
+const valid = row => amount(row.outstanding) && amount(row.overdue) && validNote(row.note);
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+const sameFields = (a,b) => fields.every(k => a[k] === b[k]);
+
+function initialRow(key) {
+    return {revision:1, sealed:true, outstanding:String(seeds[key].outstanding_idr),
+            overdue:String(seeds[key].overdue_idr), note:''};
+}
+function initialBook() {
+    return {selected:'conflict', token:crypto.randomUUID(),
+            conflict:initialRow('conflict'), corrected:initialRow('corrected')};
+}
+function validateBook(book) {
+    const exact = (o, keys) => o && same(Object.keys(o).sort(), [...keys].sort());
+    if (!exact(book, ['selected','token',...cases]) || !cases.includes(book.selected)
+        || typeof book.token !== 'string' || !/^[a-f0-9-]{36}$/.test(book.token)) throw Error('case');
+    for (const id of cases) {
+        const r = book[id];
+        if (!exact(r, ['revision','sealed',...fields]) || !Number.isSafeInteger(r.revision)
+            || r.revision < 1 || r.revision >= Number.MAX_SAFE_INTEGER || typeof r.sealed !== 'boolean'
+            || !fields.every(k => typeof r[k] === 'string' && r[k].length <= 4096)
+            || (r.sealed && !valid(r))
+            || (r.revision === 1 && (!r.sealed || !sameFields(r,initialRow(id))))) throw Error('revision');
+    }
+    return book;
+}
+function change(book, key, values) {
+    const next = {...book, selected:key, token:crypto.randomUUID()};
+    const before = book[key];
+    if (values && !sameFields(values,before)) {
+        // A draft receives one revision on its first edit. Typing is not a series of approvals.
+        next[key] = {...values, revision:before.revision + Number(before.sealed), sealed:false};
+    }
+    return validateBook(next);
+}
+function decision(total, due) {
+    if (due > total) return {
+        status:'REVIEW_REQUIRED', title:'Reconcile the figures',
+        reason:'The overdue amount exceeds the total by ' + money(due-total) + '. Check both entries against the same statement.'
+    };
+    if (due > 0) return {
+        status:'WAIT_IMPROVE', title:'Wait before preparing',
+        reason:money(due) + ' is overdue. Review the payment date and resolve the overdue amount first.'
+    };
+    return {status:'PROCEED_WITH_ACTIONS', title:'Prepare the request',
+        reason:'No amount is overdue. Confirm the recorded balance of ' + money(total) + ' and gather the supporting statement.'};
+}
+function snapshot(book) {
+    const id = book.selected, row = book[id];
+    if (!valid(row)) throw Error('invalid fields');
+    const total = Number(row.outstanding), due = Number(row.overdue);
+    return {format:'kpb.web-a/1', case:id, revision:row.revision, selection:book.token,
+        source_sha256:seeds[id].sha256, inputs:{outstanding_idr:total, overdue_idr:due},
+        note:row.note, decision:decision(total,due), issuer_approval:'Unknown',
+        scope:'Synthetic preparation exercise. Approval permits local download only.'};
+}
+async function fingerprint(payload) {
+    const bytes = new TextEncoder().encode(JSON.stringify(payload));
+    const hash = await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
+}
+
+// A small, deterministic Office Open XML package. The three bounded, UTF-8 parts
+// are stored without compression. No remote relationships, macros or imported HTML.
+function zipParts(parts) {
+    const encode = value => new TextEncoder().encode(value);
+    const u16 = n => [n & 255, n >>> 8 & 255];
+    const u32 = n => [...u16(n), ...u16(n >>> 16)];
+    function crc32(bytes) {
+        let c = -1;
+        for (const b of bytes) {
+            c ^= b;
+            for (let i=0; i<8; ++i) c = (c >>> 1) ^ ((c & 1) ? 0xedb88320 : 0);
+        }
+        return ~c;
+    }
+    const files = [], index = [];
+    for (const [name, text] of Object.entries(parts)) {
+        const key = encode(name), data = encode(text), size = u32(data.length);
+        const entry = [...u16(20), ...u16(0x800), ...u16(0), ...u16(0), ...u16(33),
+            ...u32(crc32(data)), ...size, ...size, ...u16(key.length), ...u16(0)];
+        index.push(...u32(0x02014b50), ...u16(20), ...entry, ...Array(10).fill(0), ...u32(files.length), ...key);
+        files.push(...u32(0x04034b50), ...entry, ...key, ...data);
+    }
+    const count = u16(Object.keys(parts).length);
+    return new Uint8Array([...files, ...index, ...u32(0x06054b50), ...u32(0), ...count, ...count,
+        ...u32(index.length), ...u32(files.length), ...u16(0)]);
+}
+function word(record) {
+    const esc = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    function paragraph(text, size=23, color='232835', bold=false) {
+        const content = esc(text).replaceAll('\n','</w:t><w:br/><w:t xml:space="preserve">')
+            .replaceAll('\t','</w:t><w:tab/><w:t xml:space="preserve">');
+        return '<w:p><w:pPr><w:spacing w:after="180"/></w:pPr><w:r><w:rPr>' + (bold?'<w:b/>':'') +
+            '<w:color w:val="'+color+'"/><w:sz w:val="'+size+'"/></w:rPr><w:t xml:space="preserve">'+
+            content+'</w:t></w:r></w:p>';
+    }
+    const marker = s => paragraph(s,20,'214BB6',true);
+    const lines = [
+        marker('KPB   /   APPLICATION PREPARATION     •     '+label(record.case)+'   /   Revision '+record.revision),
+        paragraph(record.decision.title,38,'192338',true), paragraph(record.decision.reason),
+        marker('STATEMENT'),
+        paragraph('Outstanding     '+money(record.inputs.outstanding_idr)),
+        paragraph('Overdue             '+money(record.inputs.overdue_idr)),
+        marker('HANDOFF NOTE'),paragraph(record.note || 'No note added.'),
+        marker('LOCAL APPROVAL'),paragraph(record.scope+' Issuer approval remains unknown.',21),
+        paragraph(record.decision.status+'   /   '+record.selection,18),
+        paragraph('Approved SHA-256   '+record.approved_sha256,18),
+        paragraph('Source SHA-256   '+record.source_sha256,18)
+    ];
+    return zipParts({
+        '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+        '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+        'word/document.xml':'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+lines.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1200" w:bottom="1200" w:left="1200" w:right="1200" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>'
+    });
+}
+
+// The case controls and editor stay mounted. Verification can only change the
+// verdict below them. An older request never owns the current controls or file.
+const byId = id => document.getElementById(id);
+const editor = byId('editor'), approve = byId('approve'), downloads = [byId('docx'),byId('json')];
+const combined = [byId('wordNow'),byId('jsonNow')], revoke = byId('revoke');
+const beforeApproval = [approve,...combined], afterApproval = [revoke,...downloads];
+function setActions(allowed, permitted=false) {
+    for (const button of beforeApproval) {
+        button.hidden = permitted;
+        button.disabled = !allowed || permitted;
+    }
+    for (const button of afterApproval) {
+        button.hidden = !permitted;
+        button.disabled = !allowed || !permitted;
+    }
+    byId('docx').parentElement.setAttribute('aria-label',permitted ?
+        'Download the approved revision' : 'Approve this revision for local download');
+}
+const STORE = 'kpb.web-a.book.1', GRANT = STORE + '.download';
+let book, saved, grant, ready, generation = 0, owner = false, release;
+const readFields = () => Object.fromEntries(fields.map(k => [k, byId(k).value]));
+function announce(text) { byId('notice').textContent = text; }
+function retire() {
+    generation++;
+    ready = null;
+    setActions(false);
+    byId('approval').textContent = 'No approval';
+    byId('fingerprint').textContent = 'No approved file';
+}
+function stop(message) {
+    retire();
+    editor.disabled = true;
+    byId('verdict').textContent = 'Review paused';
+    byId('reason').textContent = 'No decision is available until the saved figures can be checked.';
+    byId('edition').textContent = 'Unverified';
+    byId('figures').hidden = true;
+    for (const key of ['balance','due','delta','source','issue']) byId(key).textContent = '';
+    byId('retry').hidden = false;
+    byId('problem').textContent = message;
+    byId('retry').focus();
+    announce('Download locked.');
+}
+function failure() {
+    // The last successfully saved revision remains recoverable. A failed edit
+    // or an ambiguous readback may never leave an active grant in this page.
+    if (owner) {
+        // Invalidate through the other storage operation when removal itself fails.
+        try { localStorage.removeItem(GRANT); } catch {}
+        try {
+            if (localStorage.getItem(GRANT) !== null) localStorage.setItem(GRANT,'revoked');
+        } catch {}
+    }
+    stop('Save could not be verified. Keep a copy of your changes before reloading. Check browser storage and try again.');
+}
+function checkStorage() {
+    if (!owner || saved !== localStorage.getItem(STORE) || grant !== localStorage.getItem(GRANT)) {
+        throw Error('The saved record changed.');
+    }
+}
+function matchesPage() {
+    return !editor.disabled && sameFields(readFields(),book[book.selected]) &&
+        cases.every(k => byId(k).getAttribute('aria-pressed') === String(k === book.selected));
+}
+function persist(next, permission=null) {
+    checkStorage();
+    const raw = JSON.stringify(validateBook(next));
+    // The existing two-key format must survive upgrades. A draft cannot be
+    // sealed by a failed grant. An orphan grant on an unsealed row is inert.
+    if (permission === null) localStorage.removeItem(GRANT);
+    else localStorage.setItem(GRANT,permission);
+    if (localStorage.getItem(GRANT) !== permission) throw Error('permission');
+    if (raw !== saved) localStorage.setItem(STORE,raw);
+    if (raw !== localStorage.getItem(STORE) || permission !== localStorage.getItem(GRANT)) throw Error('write');
+    saved = raw;
+    book = next;
+    grant = permission;
+}
+function authorizeView(payload, digest) {
+    ready = {payload,digest};
+    const permitted = grant === digest && book[book.selected].sealed;
+    setActions(true,permitted);
+    const tag = label(payload.case)+' · r'+payload.revision;
+    byId('approval').textContent = permitted ? 'Approved' : 'Awaiting approval';
+    byId('fingerprint').textContent = permitted ? digest : 'Approve to record this revision’s fingerprint.';
+    announce(permitted ? tag+' approved for both formats.' : tag+' saved in this browser.');
+}
+async function verify() {
+    retire();
+    const request = generation;
+    const key = book.selected, row = book[key], original = initialRow(key);
+    byId('edition').textContent = label(key)+' · Revision '+row.revision;
+    byId('source').textContent = seeds[key].sha256;
+    byId('restore').disabled = row.outstanding === original.outstanding && row.overdue === original.overdue;
+    for (const k of fields) {
+        const validEntry = k === 'note' ? validNote(row[k]) : amount(row[k]);
+        byId(k).setAttribute('aria-invalid',String(!validEntry));
+    }
+    const good = valid(row);
+    byId('issue').textContent = good ? '' : !validNote(row.note)
+        ? 'Use plain text up to 240 characters without control codes.'
+        : 'Use 0 or up to 12 whole digits, without separators or leading zeros.';
+    byId('figures').hidden = !good;
+    byId('delta').textContent = ['outstanding','overdue'].filter(k=>row[k] !== original[k])
+        .map(k=>(k === 'overdue' ? 'Overdue' : 'Outstanding')+ ' in sample '+money(Number(original[k]))).join(' · ');
+    if (!good) {
+        byId('verdict').textContent = 'Check the input';
+        byId('reason').textContent = 'Complete both figures and check your note to see the next step.';
+        announce('Draft saved. Approval and downloads are locked.');
+        return;
+    }
+    const payload = snapshot(book);
+    byId('balance').textContent = money(payload.inputs.outstanding_idr);
+    byId('due').textContent = money(payload.inputs.overdue_idr);
+    byId('verdict').textContent = payload.decision.title;
+    byId('reason').textContent = payload.decision.reason;
+    announce('Checking the saved revision…');
+    try {
+        const hash = await fingerprint(payload);
+        if (request !== generation) return;
+        checkStorage();
+        if (!matchesPage() || !same(payload,snapshot(book))) throw Error('changed');
+        const mismatch = grant !== null && (grant !== hash || !row.sealed);
+        if (mismatch) persist(book);
+        authorizeView(payload,hash);
+        // A recoverable notice above the controls would move a case selector
+        // between pointerdown and pointerup while verification finishes.
+        if (mismatch) announce('Earlier approval did not match. Review again.');
+    } catch { if (request === generation) failure(); }
+}
+function mount() {
+    for (const id of cases) byId(id).setAttribute('aria-pressed',String(book.selected === id));
+    for (const k of fields) byId(k).value = book[book.selected][k];
+    editor.disabled = false;
+    verify();
+}
+function revise(key, values) {
+    if (!owner || editor.disabled) return;
+    retire();
+    byId('problem').textContent = '';
+    try {
+        // Never truncate a paste into a different valid amount or note.
+        // Keep over-limit text in the editor and revoke the previous download.
+        if (values && fields.some(k => values[k].length > 4096)) {
+            persist(change(book,key));
+            byId('figures').hidden = true;
+            byId('delta').textContent = '';
+            byId('verdict').textContent = 'Check the input';
+            byId('reason').textContent = 'The oversized edit has not been saved.';
+            byId('issue').textContent = 'Use up to 12 digits per amount and 240 characters for the note.';
+            for (const k of fields) byId(k).setAttribute('aria-invalid',String(values[k].length > 4096));
+            announce('Shorten the entry to continue.');
+            return;
+        }
+        persist(change(book,key,values));
+        if (values && sameFields(readFields(),values)) verify();
+        else mount();
+    } catch { failure(); }
+}
+for (const k of fields) byId(k).addEventListener('input',() => revise(book.selected, readFields()));
+for (const key of cases) byId(key).addEventListener('click',() => {
+    if (key !== book.selected) revise(key);
+});
+byId('restore').addEventListener('click',()=>{
+    const restored = initialRow(book.selected);
+    revise(book.selected,{outstanding:restored.outstanding,overdue:restored.overdue,note:byId('note').value});
+});
+function requireCurrent() {
+    checkStorage();
+    if (!ready || !matchesPage() || !same(snapshot(book),ready.payload)) throw Error('changed');
+}
+function approveCurrent(format) {
+    try {
+        requireCurrent();
+        const key = book.selected;
+        persist({...book,[key]:{...book[key],sealed:true}},ready.digest);
+        generation++;
+        authorizeView(ready.payload,ready.digest);
+        // A combined action issues exactly one file only after the same durable
+        // approval and second readback as a later, separate download.
+        if (format) download(format);
+        if (ready) byId(format || 'docx').focus();
+    } catch { failure(); }
+}
+function download(type) {
+    let file;
+    try {
+        requireCurrent();
+        if (!book[book.selected].sealed || grant !== ready.digest) throw Error('no approval');
+        file = {...ready.payload,approved_sha256:grant};
+    } catch { failure(); return; }
+    // No await between the final readback and activation. No reusable download
+    // anchors or asynchronous blobs survive a switch, correction or history jump.
+    try {
+        const doc = type === 'docx';
+        const blob = new Blob([doc ? word(file) : JSON.stringify(file,null,2)+'\n'],
+            {type:doc ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'application/json'});
+        const a = document.createElement('a');
+        a.download = 'KPB-'+file.case+'-r'+file.revision+'-'+grant.slice(0,10)+'.'+type;
+        a.href = URL.createObjectURL(blob);
+        try { a.click(); } finally { setTimeout(()=>URL.revokeObjectURL(a.href),30000); }
+        announce((doc ? 'Word' : 'JSON')+' requested · '+label(file.case)+' r'+file.revision+' · '+grant.slice(0,10));
+    } catch { announce('Could not create the file. Retry this approved revision.'); }
+}
+function revokeCurrent() {
+    try {
+        requireCurrent();
+        if (grant !== ready.digest) throw Error('invalid approval');
+        // A new selection token prevents restoration of the retired grant
+        // even though the visible values and revision stay the same.
+        retire();
+        persist(change(book,book.selected));
+        const token = book.token;
+        verify().then(()=>{
+            if (ready && book.token === token && !approve.disabled && document.activeElement === document.body)
+                approve.focus();
+        });
+    } catch { failure(); }
+}
+for (const button of [...beforeApproval,...afterApproval]) {
+    let press;
+    const capture = () => { press = generation; };
+    button.addEventListener('pointerdown',capture);
+    button.addEventListener('keydown',e=>{
+        if (!['Enter',' '].includes(e.key)) return;
+        // Enter auto-repeat can follow focus from approval onto Word.
+        if (e.repeat) e.preventDefault();
+        else capture();
+    });
+    button.addEventListener('click',event=>{
+        const stale = press !== undefined && press !== generation;
+        press = undefined;
+        if (stale || button.disabled || button.hidden || event.detail > 1) return;
+        if (button === revoke) revokeCurrent();
+        else if (beforeApproval.includes(button)) approveCurrent(button.dataset.format);
+        else download(button.id);
+    });
+}
+byId('retry').addEventListener('click',()=>location.reload());
+window.addEventListener('storage',e=>{
+    if (owner && (e.key === null || e.key === STORE || e.key === GRANT)) {
+        stop('This review changed in another window. Reload to inspect the saved version.');
+    }
+});
+window.addEventListener('pagehide',()=>{ retire(); owner=false; editor.disabled=true; release?.(); });
+window.addEventListener('pageshow',e=>{ if (e.persisted) location.reload(); });
+async function openReview() {
+    if (!navigator.locks || !crypto.subtle) {
+        stop('Open the local launcher in a current browser with Web Locks and Web Crypto.');
+        return;
+    }
+    await navigator.locks.request(STORE,{ifAvailable:true},async lock=>{
+        if (!lock) { stop('This review is open in another tab. Close it, then reload here.'); return; }
+        owner = true;
+        try {
+            saved = localStorage.getItem(STORE);
+            grant = localStorage.getItem(GRANT);
+            if (saved === null && grant === null) persist(initialBook());
+            else {
+                book = validateBook(JSON.parse(saved));
+                if (JSON.stringify(book) !== saved) throw Error('invalid record');
+            }
+            mount();
+        } catch { failure(); }
+        await new Promise(resolve=>{release=resolve;});
+    });
+}
+openReview().catch(failure);
+
+})();</script>
+</body>
+</html>
