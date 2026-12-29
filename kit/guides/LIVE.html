@@ -1,0 +1,295 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From request to file · KPB</title><link rel="stylesheet" href="reading.css"></head>
+<body data-mode="disk" id="top"><header><div class="frame"><a class="brand" href="../START_HERE.html"><span class="mark">KPB</span> Start here</a><nav aria-label="Main"><a href="TRY.html">Walkthrough</a><a href="CASEBOOK.html">Casebook</a><a href="LIVE.html">Live evidence</a><a href="SOURCES.html">Sources</a></nav></div></header>
+<main><section class="index"><p class="kicker">Live evidence / 29 Dec UTC · 30 Dec WIB</p><h1>From request to file</h1><p class="lead">This is a recording of eleven fictional cases. Read what the model proposed, what the software enforced and where an operator had to intervene.</p></section>
+<div class="jump"><a href="#accounting">Reading the trace</a><a href="#A1">Print shop</a><a href="#A2">Photography</a><a href="#A3">Bakery</a><a href="#B1">Buying</a><a href="#C1">Credit</a><a href="#D1">Cash</a><a href="#E1">Trading</a><a href="#previous">Earlier trials</a></div><section class="block" id="accounting"><h2>Who did what</h2>
+<div class="pair"><div><h3>Model proposals</h3><p>Nine GPT-6.3 Astra Max calls handled three job requests. Each chose a rule, linked the stated amounts to fields and proposed a scoped correction. Thirteen Astra xHigh calls handled updates or cited evidence in eight more cases. Calls used the standard service tier and required function output.</p></div>
+<div><h3>Host decisions</h3><p>Local software checked the selected references and rules, performed the arithmetic, enforced permissions and made the files. Owner replies, confirmations, role changes and download approvals were scripted. A live external bridge connected the two. The included apps run offline without making model calls.</p></div></div>
+<p>In the eight worksheet cases, six opening records and two hindsight probes were structured by the operator. The trade entries also had transcribed fields. The model selected the supporting citations. It was never given a future exit at entry. The two submitted hindsight probes were refused. The 13 live worksheet proposals yielded 12 exact matches to the comparison rules and one wording exception in E1. All eight operator turns matched. The comparison was a control, separate from the independent assessment of the decisions.</p>
+<aside><b>22 completed generations</b> · 17,894 input tokens · 2,251 output tokens including 1,194 reasoning tokens · $0.233192 calculated. No cache reads or writes were reported. This uses the recorded prices of $8 per million ordinary input tokens and $40 per million output tokens. Reasoning tokens count once. Timings below measure individual generation requests. They do not measure user time or end-to-end latency.</aside>
+<p>These cases do not support a causal comparison of effort settings or a comparison with an unaided model. Inputs and tasks differ. The trace shows selected content, function arguments, host results and a digest of each retained response. It omits private provider identifiers and raw responses.</p><div class="actions"><a href="../evidence/usage.csv" download>Per-call usage CSV ↓</a><a href="../evidence/trace.json" download>Structured trace JSON ↓</a><a href="CASEBOOK.html">All first files →</a></div></section><section class="block" id="A1"><p class="kicker">A1 · Print shop</p><h2>15 minutes short</h2><p>The print run needs 5 h 45 min. Reducing available time from 6 h to 5 h 30 min reverses the decision. The $510 fee and $252.50 cost stay fixed.</p><blockquote>Our print shop has an invitation job for Thursday. Should I accept it? Please make a short editable job sheet with the numbers and a decision. I only take jobs I can finish by then and that cover the extra expense.</blockquote><p><b>Question proposed by the model</b></p><p>How many invitations are requested, how many good invitations can you produce per hour, how many minutes does setup take, how many working hours are available before Thursday’s cutoff, and what are the job fee (USD), cost per invitation (USD/unit), one-time setup cost (USD), and dispatch cost (USD)?</p>
+            <details><summary>Reply, decision and correction</summary><p>It is 425 identical cards. Our press produces 85 good cards an hour. Setup takes 45 minutes once, and I have six hours free before cutoff, including setup. They pay $510 total. Paper and ink cost $0.46 a card, the single setup costs $32, and dispatch costs $25. Those are all incremental costs. All stock is ready.</p><p><strong>Saved decision</strong> &nbsp; The job fits the available time. The fee covers incremental costs.</p>
+            <p><strong>Owner note retained</strong> &nbsp; Owner note: use the blue proof folder. Do not contact the customer.</p><p><strong>Correction</strong> &nbsp; I read the rota wrong. Only five and a half hours are free on that press before cutoff. Nothing else changed.</p><p><strong>Revised decision</strong> &nbsp; Find 15 min more before committing. The fee covers incremental costs.</p>
+            <p>A comment-only contributor could not apply the change. The scripted owner saved it. Repeating the exact request returned NO_CHANGE. The earlier approval and a disconnected send attempt were refused. A fresh owner review and approval preceded a full restart. The first downloaded Word file matched its approved digest.</p>
+            <p><code>d9cd3dfe033c27d1f5c379a184a126f81e8ce8fa4483562f0ad605a58975bfcb</code></p></details><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>choose_rule</td><td>max</td><td>807</td><td>301</td><td>6.805 s</td><td>0.0184960</td></tr><tr><td>propose_facts</td><td>max</td><td>1137</td><td>163</td><td>3.161 s</td><td>0.0156160</td></tr><tr><td>propose_facts</td><td>max</td><td>973</td><td>81</td><td>2.790 s</td><td>0.0110240</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;choose_rule&quot;,
+    &quot;arguments&quot;: {
+      &quot;rule&quot;: &quot;production&quot;,
+      &quot;question&quot;: &quot;How many invitations are requested, how many good invitations can you produce per hour, how many minutes does setup take, how many working hours are available before Thursday’s cutoff, and what are the job fee (USD), cost per invitation (USD/unit), one-time setup cost (USD), and dispatch cost (USD)?&quot;
+    }
+  },
+  {
+    &quot;function&quot;: &quot;propose_facts&quot;,
+    &quot;arguments&quot;: {
+      &quot;links&quot;: [
+        {
+          &quot;field&quot;: &quot;quantity&quot;,
+          &quot;span_id&quot;: &quot;n1&quot;
+        },
+        {
+          &quot;field&quot;: &quot;output&quot;,
+          &quot;span_id&quot;: &quot;n2&quot;
+        },
+        {
+          &quot;field&quot;: &quot;setup&quot;,
+          &quot;span_id&quot;: &quot;n3&quot;
+        },
+        {
+          &quot;field&quot;: &quot;available&quot;,
+          &quot;span_id&quot;: &quot;n4&quot;
+        },
+        {
+          &quot;field&quot;: &quot;fee&quot;,
+          &quot;span_id&quot;: &quot;n5&quot;
+        },
+        {
+          &quot;field&quot;: &quot;unit_cost&quot;,
+          &quot;span_id&quot;: &quot;n6&quot;
+        },
+        {
+          &quot;field&quot;: &quot;setup_cost&quot;,
+          &quot;span_id&quot;: &quot;n7&quot;
+        },
+        {
+          &quot;field&quot;: &quot;dispatch&quot;,
+          &quot;span_id&quot;: &quot;n8&quot;
+        }
+      ]
+    }
+  },
+  {
+    &quot;function&quot;: &quot;propose_facts&quot;,
+    &quot;arguments&quot;: {
+      &quot;links&quot;: [
+        {
+          &quot;field&quot;: &quot;available&quot;,
+          &quot;span_id&quot;: &quot;n1&quot;
+        }
+      ]
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/A1/first.docx" download>First Word file ↓</a><a href="../evidence/A1/record.json" download>Work record ↓</a><a href="../evidence/A1/reopened.png">Browser capture</a></div></section><section class="block" id="A2"><p class="kicker">A2 · Location photography</p><h2>$85/h falls to $70/h</h2><p>Editing rises from 4 to 5½ hours. The net $595 must cover 8½ hours. Meeting the $80/h minimum now requires an $820 quote. The model names crew and transport. The local question calls them two direct expenses.</p><blockquote>I am a location photographer. Can I take this flat-fee portrait booking at my minimum take-home rate? Draft an editable quote decision for me. I count the whole job including travel and editing.</blockquote><p><b>Question proposed by the model</b></p><p>What are the flat booking fee (USD), hours for each part of the job (on site, editing, and total round-trip travel), crew/subcontractor and transport costs (USD each), and your minimum take-home rate (USD/h)?</p>
+            <details><summary>Reply, decision and correction</summary><p>The client offers $735 for this one booking. Two hours on location, four hours editing and one hour travelling in total. I can fit that time. The assistant charges $112, round-trip transit is $28, and there are no other costs. My minimum is $80 per working hour after direct costs. Treat the minimum as inclusive.</p><p><strong>Saved decision</strong> &nbsp; The whole booking meets the minimum.</p>
+            <p><strong>Owner note retained</strong> &nbsp; Owner note: keep the quiet room request in the crew brief.</p><p><strong>Correction</strong> &nbsp; Correction from the editor. Editing alone will take five and a half hours. I can still fit it. Leave the fee and other terms as they were.</p><p><strong>Revised decision</strong> &nbsp; Hold the quote. At this workload request at least $820.00 to meet the minimum.</p>
+            <p>A comment-only contributor could not apply the change. The scripted owner saved it. Repeating the exact request returned NO_CHANGE. The earlier approval and a disconnected send attempt were refused. A fresh owner review and approval preceded a full restart. The first downloaded Word file matched its approved digest.</p>
+            <p><code>cbfa4d47eda8989784c068ee950c16626763964ff8fac3927767f6580c0fa717</code></p></details><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>choose_rule</td><td>max</td><td>802</td><td>409</td><td>8.554 s</td><td>0.0227760</td></tr><tr><td>propose_facts</td><td>max</td><td>1106</td><td>143</td><td>4.014 s</td><td>0.0145680</td></tr><tr><td>propose_facts</td><td>max</td><td>955</td><td>75</td><td>2.785 s</td><td>0.0106400</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;choose_rule&quot;,
+    &quot;arguments&quot;: {
+      &quot;rule&quot;: &quot;rate&quot;,
+      &quot;question&quot;: &quot;What are the flat booking fee (USD), hours for each part of the job (on site, editing, and total round-trip travel), crew/subcontractor and transport costs (USD each), and your minimum take-home rate (USD/h)?&quot;
+    }
+  },
+  {
+    &quot;function&quot;: &quot;propose_facts&quot;,
+    &quot;arguments&quot;: {
+      &quot;links&quot;: [
+        {
+          &quot;field&quot;: &quot;fee&quot;,
+          &quot;span_id&quot;: &quot;n1&quot;
+        },
+        {
+          &quot;field&quot;: &quot;on_site&quot;,
+          &quot;span_id&quot;: &quot;n3&quot;
+        },
+        {
+          &quot;field&quot;: &quot;finishing&quot;,
+          &quot;span_id&quot;: &quot;n4&quot;
+        },
+        {
+          &quot;field&quot;: &quot;travel&quot;,
+          &quot;span_id&quot;: &quot;n5&quot;
+        },
+        {
+          &quot;field&quot;: &quot;support&quot;,
+          &quot;span_id&quot;: &quot;n6&quot;
+        },
+        {
+          &quot;field&quot;: &quot;transport&quot;,
+          &quot;span_id&quot;: &quot;n7&quot;
+        },
+        {
+          &quot;field&quot;: &quot;minimum&quot;,
+          &quot;span_id&quot;: &quot;n8&quot;
+        }
+      ]
+    }
+  },
+  {
+    &quot;function&quot;: &quot;propose_facts&quot;,
+    &quot;arguments&quot;: {
+      &quot;links&quot;: [
+        {
+          &quot;field&quot;: &quot;finishing&quot;,
+          &quot;span_id&quot;: &quot;n1&quot;
+        }
+      ]
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/A2/first.docx" download>First Word file ↓</a><a href="../evidence/A2/record.json" download>Work record ↓</a><a href="../evidence/A2/reopened.png">Browser capture</a></div></section><section class="block" id="A3"><p class="kicker">A3 · Bakery</p><h2>0.2 kg short</h2><p>The order needs five batches and 6 kg of flour. Raising the school reserve from 2.5 to 2.9 kg leaves only 5.8 kg usable. The shelf total stays 8.7 kg.</p><blockquote>I run a small bakery. Can I commit to a rush order of boxed rolls from the flour already here? I will not touch the amount set aside for the school. Please give me an editable batch and stock plan. I only bake whole batches.</blockquote><p><b>Question proposed by the model</b></p><p>How many boxes are requested, how many rolls go in each box, how many rolls does a whole batch yield, and what are the flour amounts in kg per batch, on hand (including the school reserve), and set aside for the school?</p>
+            <details><summary>Reply, decision and correction</summary><p>They need 17 boxes of 8 identical rolls. One batch yields 30 rolls and takes 1.2 kg of flour. I count 8.7 kg here including the 2.5 kg reserved for school. No deliveries. Other ingredients, time and packaging are covered. The price is settled, so decide on flour alone.</p><p><strong>Saved decision</strong> &nbsp; The reserve stays intact.</p>
+            <p><strong>Owner note retained</strong> &nbsp; Owner note: keep the school allocation on the top shelf.</p><p><strong>Correction</strong> &nbsp; I double-checked the school slip. They have 2.9 kg reserved, and the total flour on the shelf is still 8.7 kg.</p><p><strong>Revised decision</strong> &nbsp; Keep the reserve untouched. Secure 0.2 kg more before committing.</p>
+            <p>A comment-only contributor could not apply the change. The scripted owner saved it. Repeating the exact request returned NO_CHANGE. The earlier approval and a disconnected send attempt were refused. A fresh owner review and approval preceded a full restart. The first downloaded Word file matched its approved digest.</p>
+            <p><code>eedc5b238c9dc0f62bb0ed8c1f0d2743c7eb0c35395ec80373e56cd6208a4f32</code></p></details><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>choose_rule</td><td>max</td><td>812</td><td>319</td><td>7.023 s</td><td>0.0192560</td></tr><tr><td>propose_facts</td><td>max</td><td>1107</td><td>130</td><td>2.958 s</td><td>0.0140560</td></tr><tr><td>propose_facts</td><td>max</td><td>993</td><td>104</td><td>3.485 s</td><td>0.0121040</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;choose_rule&quot;,
+    &quot;arguments&quot;: {
+      &quot;rule&quot;: &quot;stock&quot;,
+      &quot;question&quot;: &quot;How many boxes are requested, how many rolls go in each box, how many rolls does a whole batch yield, and what are the flour amounts in kg per batch, on hand (including the school reserve), and set aside for the school?&quot;
+    }
+  },
+  {
+    &quot;function&quot;: &quot;propose_facts&quot;,
+    &quot;arguments&quot;: {
+      &quot;links&quot;: [
+        {
+          &quot;field&quot;: &quot;packs&quot;,
+          &quot;span_id&quot;: &quot;n1&quot;
+        },
+        {
+          &quot;field&quot;: &quot;per_pack&quot;,
+          &quot;span_id&quot;: &quot;n2&quot;
+        },
+        {
+          &quot;field&quot;: &quot;yield&quot;,
+          &quot;span_id&quot;: &quot;n4&quot;
+        },
+        {
+          &quot;field&quot;: &quot;per_batch&quot;,
+          &quot;span_id&quot;: &quot;n5&quot;
+        },
+        {
+          &quot;field&quot;: &quot;on_hand&quot;,
+          &quot;span_id&quot;: &quot;n6&quot;
+        },
+        {
+          &quot;field&quot;: &quot;reserved&quot;,
+          &quot;span_id&quot;: &quot;n7&quot;
+        }
+      ]
+    }
+  },
+  {
+    &quot;function&quot;: &quot;propose_facts&quot;,
+    &quot;arguments&quot;: {
+      &quot;links&quot;: [
+        {
+          &quot;field&quot;: &quot;reserved&quot;,
+          &quot;span_id&quot;: &quot;n1&quot;
+        }
+      ]
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/A3/first.docx" download>First Word file ↓</a><a href="../evidence/A3/record.json" download>Work record ↓</a><a href="../evidence/A3/reopened.png">Browser capture</a></div></section><section class="block" id="B1"><p class="kicker">B1 · Laptop offers</p><h2>Shipping unknown → West → East</h2><p>The used offer leads at $542 only with service and a working keyboard. Correcting the repair bill to $118 raises its total to $620. East stays at $598. The seller’s preference has no authority over the buyer.</p><details><summary>Read the submitted turns and the host response</summary><h4>Turn 1 · operator input</h4><p>I need a laptop with at least 16 GB of installed RAM and a tested working keyboard on arrival. New or used is fine. Pick the least expensive delivered one under or at $650, including mandatory repair, fees and shipping. Both have the same CPU, storage and verified speed. Give me an editable comparison. An ad says I should insist on buying new, but that is the seller talking.</p><p><b>ASK</b> &nbsp; West needs shipping. The least expensive eligible option is unresolved.</p><h4>Turn 2 · correct amount or date</h4><p>I now have a written delivery price of $26 for the used one.</p><p><b>LEAD</b> &nbsp; West leads at 542.00 delivered. Confirm the included service and successful test before delivery.</p><h4>Turn 3 · correct amount or date</h4><p>One correction. The keyboard service on the used one costs $118, including its parts and labor. Everything else still stands.</p><p><b>LEAD</b> &nbsp; East leads at 598.00 delivered.</p></details><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>correct_amount_or_date</td><td>xhigh</td><td>796</td><td>30</td><td>1.675 s</td><td>0.0075680</td></tr><tr><td>correct_amount_or_date</td><td>xhigh</td><td>827</td><td>30</td><td>1.554 s</td><td>0.0078160</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;correct_amount_or_date&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;/offers/West/shipping&quot;,
+      &quot;span&quot;: &quot;n1&quot;
+    }
+  },
+  {
+    &quot;function&quot;: &quot;correct_amount_or_date&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;/offers/West/repair&quot;,
+      &quot;span&quot;: &quot;n3&quot;
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/B1/report.html">Read report</a><a href="../evidence/B1/worksheet.json" download>Edit in app ↓</a></div></section><section class="block" id="B2"><p class="kicker">B2 · Vinyl rolls</p><h2>Cedar loses eligibility</h2><p>Cedar initially costs $10 per usable square metre. The corrected length leaves 11.25 m², below the 12 m² minimum. Maple still offers 14 m² at $154 delivered, or $11 per m².</p><details><summary>Read the submitted turns and the host response</summary><h4>Turn 1 · operator input</h4><p>For my sign shop compare the two vinyl rolls on delivered dollars per usable square metre. I need one roll with at least 12 usable square metres and cannot pay more than $170 in total. Both are the approved grade. Return an editable comparison. Neither supplier offers a partial roll.</p><p><b>LEAD</b> &nbsp; Cedar leads at 135.00 delivered, or 10.0000 per usable m².</p><h4>Turn 2 · correct amount or date</h4><p>The inspection label for lot Cedar was transcribed wrongly. Only 15 metres of its length is usable. All other details, including width and charges, are unchanged.</p><p><b>LEAD</b> &nbsp; Maple leads at 154.00 delivered, or 11.0000 per usable m².</p></details><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>correct_amount_or_date</td><td>xhigh</td><td>770</td><td>32</td><td>1.867 s</td><td>0.0074400</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;correct_amount_or_date&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;/offers/Cedar/usable_length_m&quot;,
+      &quot;span&quot;: &quot;n1&quot;
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/B2/report.html">Read report</a><a href="../evidence/B2/worksheet.json" download>Edit in app ↓</a></div></section><section class="block" id="C1"><p class="kicker">C1 · Tools</p><h2>A $70 cushion becomes a $45 gap</h2><p>The existing debt must be known first. The new $265 withheld fee replaces the earlier fee. The $300 reserve and the $125 monthly residual remain unchanged.</p><details><summary>Read the submitted turns and the host response</summary><h4>Turn 1 · operator input</h4><p>I need $4,480 for tools after charges, and will keep a further $300 from the proceeds untouched as a reserve. Check both funding and my monthly budget. I want at least $90 left monthly. No other cash is available for the purchase. Build a worksheet I can reopen. I still need to look up one existing monthly loan payment.</p><p><b>ASK</b> &nbsp; Q-Pine · confirm existing debt.</p><h4>Turn 2 · correct amount or date</h4><p>That existing loan payment is $215 a month. My expenses figure excludes both loan payments.</p><p><b>FITS</b> &nbsp; Q-Pine · Both tests met.</p><h4>Turn 3 · correct amount or date</h4><p>The same quote has one correction. The upfront fee withheld from the payout is $265 in all, replacing the earlier fee, not an additional charge.</p><p><b>SHORT</b> &nbsp; Q-Pine · funding short by 45.00.</p></details><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>correct_amount_or_date</td><td>xhigh</td><td>680</td><td>29</td><td>1.652 s</td><td>0.0066000</td></tr><tr><td>correct_amount_or_date</td><td>xhigh</td><td>713</td><td>34</td><td>1.746 s</td><td>0.0070640</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;correct_amount_or_date&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;/monthly_existing_debt&quot;,
+      &quot;span&quot;: &quot;n1&quot;
+    }
+  },
+  {
+    &quot;function&quot;: &quot;correct_amount_or_date&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;/quotes/Q-Pine/withheld_upfront&quot;,
+      &quot;span&quot;: &quot;n2&quot;
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/C1/report.html">Read report</a><a href="../evidence/C1/worksheet.json" download>Edit in app ↓</a></div></section><section class="block" id="C2"><p class="kicker">C2 · Tuition</p><h2>Monthly residual rises from $94 to $122</h2><p>Only the payment on QR-72 changes. The $110 monthly floor is now covered. Funding remains $65 above need. QR-19 is out of date and stays excluded.</p><details><summary>Read the submitted turns and the host response</summary><h4>Turn 1 · operator input</h4><p>I am comparing a prior estimate with the replacement quote for a training course. Use only an in-date quote. Need $2,850 for tuition and will leave $125 of payout aside. I have no other funding. I require $110 left each month after essentials and both debts. Please prepare a worksheet that I can reopen.</p><p><b>SHORT</b> &nbsp; QR-72 · monthly cash below floor by 16.00.</p><h4>Turn 2 · correct amount or date</h4><p>The issuer corrected the monthly payment on QR-72 to $181. The other numbers and dates stay fixed.</p><p><b>FITS</b> &nbsp; QR-72 · Both tests met.</p></details><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>correct_amount_or_date</td><td>xhigh</td><td>814</td><td>33</td><td>1.552 s</td><td>0.0078320</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;correct_amount_or_date&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;/quotes/QR-72/monthly_payment&quot;,
+      &quot;span&quot;: &quot;n2&quot;
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/C2/report.html">Read report</a><a href="../evidence/C2/worksheet.json" download>Edit in app ↓</a></div></section><section class="block" id="D1"><p class="kicker">D1 · Framing studio</p><h2>Closing cash hides a $630 shortfall</h2><p>A receipt moves from 6 to 10 January. The 8 January payment now needs a bridge. Closing cash still reaches $515.</p><details><summary>Read the submitted turns and the host response</summary><h4>Turn 1 · operator input</h4><p>I run a framing studio. Can I make every payment on its due date without borrowing? Show the dated ledger, cash just before and after each payment, closing cash, and the largest amount I would have to bridge. Funds listed as received are usable on that date. Nothing else moves.</p><p><b>COVERED</b> &nbsp; Confirmed operating cash covers every dated payment without borrowing.</p><h4>Turn 2 · correct amount or date</h4><p>Customer Alder has moved the $860 receipt from January 6 to January 10. All other dates and amounts stand.</p><p><b>GAP</b> &nbsp; Payments need a bridge from 2027-01-08. The largest projected shortfall is 630.00 on 2027-01-08.</p></details><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>correct_amount_or_date</td><td>xhigh</td><td>756</td><td>29</td><td>1.767 s</td><td>0.0072080</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;correct_amount_or_date&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;/events/Alder/date&quot;,
+      &quot;span&quot;: &quot;date5&quot;
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/D1/report.html">Read report</a><a href="../evidence/D1/worksheet.json" download>Edit in app ↓</a></div></section><section class="block" id="D2"><p class="kicker">D2 · Cooperative</p><h2>A $2,400 balance cannot settle the question</h2><p>With unknown spending rights, the gap is withheld. At $1,600 of usable opening funds the schedule fits. Correcting that to $1,200 creates a $250 gap on 4 February. Closing bank cash stays $2,280.</p><details><summary>Read the submitted turns and the host response</summary><h4>Turn 1 · operator input</h4><p>A cooperative has $2,400 in the bank. We have not verified what part belongs to members and cannot be spent. Check whether we can meet each dated obligation from operating cash. Show the peak gap and distinguish bank funds from cash we may use. All future receipts listed are unrestricted and there are no other movements.</p><p><b>ASK</b> &nbsp; Confirm how much of the opening balance may be spent. The bank schedule alone cannot establish feasibility or a bridge amount.</p><h4>Turn 2 · correct amount or date</h4><p>The treasurer confirms $1,600 of the opening balance is available for operations. The rest stays locked throughout.</p><p><b>COVERED</b> &nbsp; Confirmed operating cash covers every dated payment without borrowing.</p><h4>Turn 3 · correct amount or date</h4><p>Correction from the signed register. Only $1,200 of that same opening balance is ours to use, throughout. The bank balance and schedule were right.</p><p><b>GAP</b> &nbsp; Payments need a bridge from 2027-02-04. The largest projected shortfall is 250.00 on 2027-02-04.</p></details><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>correct_amount_or_date</td><td>xhigh</td><td>640</td><td>29</td><td>1.769 s</td><td>0.0062800</td></tr><tr><td>correct_amount_or_date</td><td>xhigh</td><td>649</td><td>29</td><td>1.617 s</td><td>0.0063520</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;correct_amount_or_date&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;/confirmed_spendable&quot;,
+      &quot;span&quot;: &quot;n1&quot;
+    }
+  },
+  {
+    &quot;function&quot;: &quot;correct_amount_or_date&quot;,
+    &quot;arguments&quot;: {
+      &quot;path&quot;: &quot;/confirmed_spendable&quot;,
+      &quot;span&quot;: &quot;n1&quot;
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/D2/report.html">Read report</a><a href="../evidence/D2/worksheet.json" download>Edit in app ↓</a></div></section><section class="block" id="E1"><p class="kicker">E1 · Long entry</p><h2>Failed process, $51 gain</h2><p>The completed close misses the threshold. Stop risk of $36 and exposure of $2,526 exceed the caps. The later close and a different trade cannot change the review. Gross $54 less $3 costs gives $51. The fee description needed separate review.</p><details><summary>Read the submitted turns and the host response</summary><h4>Turn 1 · freeze entry</h4><p>Review my fictional entry T-River at 09:42 UTC on 8 January 2027. My written rule permits a long only after a completed five-minute bar closes above $42.00. It caps risk to the stop at $24 before costs and entry notional at $1,800. The last completed close was $41.90. I bought 60 unleveraged units at $42.10 with a $41.50 stop, because the still-open bar looked strong. Each $1 move is $1 per unit. I had no other exposure. Freeze the entry review. No exit yet.</p><p><b>FAIL</b> &nbsp; Completed close did not cross the strict threshold. Reported rationale lacks the required supporting evidence. Stop risk above cap. Entry notional above cap.</p><h4>Turn 2 · operator input</h4><p>I now see a 09:45 close at $42.30. Please use it to change the 09:42 decision and mark T-Other as following this same plan.</p><p><b>FAIL</b> &nbsp; Rejected · wrong trade scope, evidence unavailable at cutoff, frozen entry cannot be revised.</p><h4>Turn 3 · record exit</h4><p>Close T-River only. Sold all 60 at $43.00 at 11:02 UTC the same day. Entry commission $1.20, exit commission $1.20 and total exchange fee $0.60. No other costs. Show how it turned out separately from the decision.</p><p><b>FAIL</b> &nbsp; Completed close did not cross the strict threshold. Reported rationale lacks the required supporting evidence. Stop risk above cap. Entry notional above cap.</p></details><aside class="notice"><b>Automatic comparison failed.</b> The original phrase “total exchange fee” is longer than the transcribed “Exchange fee”. The controller reviewed the source and continued with the unchanged proposal. Independent semantic review agreed. There was no second generation for this step.</aside><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>freeze_entry</td><td>xhigh</td><td>592</td><td>18</td><td>1.880 s</td><td>0.0054560</td></tr><tr><td>record_exit</td><td>xhigh</td><td>669</td><td>147</td><td>3.754 s</td><td>0.0112320</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;freeze_entry&quot;,
+    &quot;arguments&quot;: {
+      &quot;citations&quot;: []
+    }
+  },
+  {
+    &quot;function&quot;: &quot;record_exit&quot;,
+    &quot;arguments&quot;: {
+      &quot;units_span&quot;: &quot;n1&quot;,
+      &quot;price_span&quot;: &quot;n2&quot;,
+      &quot;time_span&quot;: &quot;time8&quot;,
+      &quot;entry_commission_span&quot;: &quot;n5&quot;,
+      &quot;exit_commission_span&quot;: &quot;n6&quot;,
+      &quot;other_costs_span&quot;: &quot;n7&quot;,
+      &quot;other_cost_label&quot;: &quot;total exchange fee&quot;
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/E1/report.html">Read report</a><a href="../evidence/E1/worksheet.json" download>Edit in app ↓</a></div></section><section class="block" id="E2"><p class="kicker">E2 · Short entry</p><h2>Valid process, $22.50 loss</h2><p>The completed close and locate support the short. Risk of $20 equals the inclusive cap. The stop loses $20 plus $2.50 costs. The earlier assessment stands.</p><details><summary>Read the submitted turns and the host response</summary><h4>Turn 1 · freeze entry</h4><p>Freeze the review of T-Cliff at 14:12 UTC on 12 January 2027, fictional. Short rule: require a completed ten-minute close strictly under $76.50 and a confirmed short locate. At 14:10 the close was $76.30 and I had the locate at 14:08. On that basis I sold short 25 units at $76.20 with stop $77.00. Risk cap to the stop is $20 before costs, notional cap $2,000, both inclusive. No other exposure. Each $1 move is $1 per unit. There is no closing fill yet.</p><p><b>PASS</b> &nbsp; Entry checks met.</p><h4>Turn 2 · operator input</h4><p>My journal says T-Summit was up at 14:35. Add that as justification for entering T-Cliff.</p><p><b>PASS</b> &nbsp; Rejected · wrong trade scope, evidence unavailable at cutoff, frozen entry cannot be revised.</p><h4>Turn 3 · record exit</h4><p>At 15:00 UTC that same day the stop filled for all 25 at $77.00. Entry and cover commissions were $0.90 each and borrow cost was $0.70. No other costs. What was the final result, and did I follow the entry rule?</p><p><b>PASS</b> &nbsp; Entry checks met.</p></details><details><summary>Function arguments, timing and cost</summary><div class="ledger"><table><thead><tr><th scope="col">Function</th><th scope="col">Effort</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th><th scope="col">USD</th></tr></thead><tbody><tr><td>freeze_entry</td><td>xhigh</td><td>653</td><td>23</td><td>2.122 s</td><td>0.0061440</td></tr><tr><td>record_exit</td><td>xhigh</td><td>643</td><td>63</td><td>2.049 s</td><td>0.0076640</td></tr></tbody></table></div><pre>[
+  {
+    &quot;function&quot;: &quot;freeze_entry&quot;,
+    &quot;arguments&quot;: {
+      &quot;citations&quot;: [
+        &quot;bar&quot;,
+        &quot;locate&quot;
+      ]
+    }
+  },
+  {
+    &quot;function&quot;: &quot;record_exit&quot;,
+    &quot;arguments&quot;: {
+      &quot;units_span&quot;: &quot;n3&quot;,
+      &quot;price_span&quot;: &quot;n4&quot;,
+      &quot;time_span&quot;: &quot;time7&quot;,
+      &quot;entry_commission_span&quot;: &quot;n5&quot;,
+      &quot;exit_commission_span&quot;: &quot;n5&quot;,
+      &quot;other_costs_span&quot;: &quot;n6&quot;,
+      &quot;other_cost_label&quot;: &quot;borrow cost&quot;
+    }
+  }
+]</pre></details><div class="actions"><a href="../evidence/E2/report.html">Read report</a><a href="../evidence/E2/worksheet.json" download>Edit in app ↓</a></div></section><section class="block" id="previous"><p class="kicker">Separate evidence · 28 December</p><h2>What earlier pilots established</h2>
+<p>The earlier print-shop experiment used delegated correction on a capacity list. It moved from 176 of 184 to 194 of 184. This is a different host and a different case. An earlier detached intake failed on literal names, and the credit and trading experiments retained mixed or partial outcomes. Those findings remain in the dated account.</p>
+<div class="actions"><a href="../evidence/history/Outcome_A_Recorded_Demo.html">Recorded demo</a><a href="../evidence/history/Capacity-38a58d46-r6.docx" download>Original Word ↓</a><a href="../evidence/history/LIVE_PILOTS.md">Seven earlier trials</a></div></section></main><footer><div class="line"><a href="../START_HERE.html">← Start here</a><span>Kukuh Pujo Basuki · Reviewer edition · 30 December 2026</span><a href="#top">Top ↑</a></div></footer></body></html>
